@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة علوم الحاسب - من نحن</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #055A98 0%, #4AAEDD 50%, #A5E6F8 100%);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: rgba(5, 90, 152, 0.95);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0 40px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.2em;
+            font-weight: 600;
+            padding: 12px 25px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(74, 174, 237, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .nav-links a.active {
+            background: rgba(165, 230, 248, 0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 20px;
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-box {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 10px 40px rgba(5, 90, 152, 0.3);
+            margin-bottom: 30px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .page-header h1 {
+            color: #055A98;
+            font-size: 3em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .page-header h1 i {
+            animation: rotate 3s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .page-header .divider {
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(135deg, #055A98, #4AAEDD);
+            margin: 20px auto;
+            border-radius: 2px;
+        }
+
+        .content-text {
+            font-size: 1.3em;
+            color: #333;
+            line-height: 2;
+            text-align: justify;
+            margin-bottom: 30px;
+        }
+
+        .vision-mission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .vm-card {
+            background: linear-gradient(135deg, #A5E6F8, #4AAEDD);
+            border-radius: 15px;
+            padding: 35px;
+            text-align: center;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vm-card::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .vm-card:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .vm-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(74, 174, 237, 0.5);
+        }
+
+        .vm-card i {
+            font-size: 4em;
+            color: #055A98;
+            margin-bottom: 20px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .vm-card h3 {
+            color: #055A98;
+            font-size: 2em;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .vm-card p {
+            color: #055A98;
+            font-size: 1.2em;
+            font-weight: 600;
+            line-height: 1.8;
+        }
+
+        .values-section {
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .values-section h2 {
+            color: #055A98;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .value-item {
+            background: white;
+            border: 3px solid #4AAEDD;
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .value-item:hover {
+            background: linear-gradient(135deg, #055A98, #4AAEDD);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .value-item i {
+            font-size: 3em;
+            color: #4AAEDD;
+            margin-bottom: 15px;
+        }
+
+        .value-item:hover i {
+            color: white;
+        }
+
+        .value-item h4 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            color: #055A98;
+        }
+
+        .value-item:hover h4 {
+            color: white;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            padding: 30px;
+            margin-top: 50px;
+            font-size: 1.1em;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <ul class="nav-links">
+                <li><a href="home.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+                <li><a href="about.html" class="active"><i class="fas fa-users"></i> من نحن</a></li>
+                <li><a href="services.html"><i class="fas fa-cogs"></i> خدماتنا</a></li>
+                <li><a href="login.html"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="content-box">
+            <div class="page-header">
+                <h1>
+                    <i class="fas fa-users"></i>
+                    من نحن
+                    <i class="fas fa-users"></i>
+                </h1>
+                <div class="divider"></div>
+            </div>
+
+            <p class="content-text">
+                <strong>بوابة علوم الحاسب</strong> هي منصة إلكترونية تعليمية تهدف إلى نشر المعرفة التقنية وتبسيط مفاهيم علوم الحاسب للطلاب والمهتمين بالمجال التقني.
+            </p>
+
+            <p class="content-text">
+                نحرص على تقديم محتوى واضح ومنظم يساعد المستخدم على التعرف على تخصصات الحاسب المختلفة وفهم متطلبات كل مجال بشكل مبسط وموثوق.
+            </p>
+
+            <p class="content-text">
+                تسعى البوابة إلى دعم الراغبين بدخول المجال التقني من خلال ربطهم بالجهات التعليمية السعودية المعتمدة، وتمكينهم من استكشاف الفرص التعليمية والمسارات المهنية المناسبة لهم.
+            </p>
+
+            <div class="vision-mission-grid">
+                <div class="vm-card">
+                    <i class="fas fa-eye"></i>
+                    <h3>رؤيتنا</h3>
+                    <p>أن نكون مرجعًا موثوقًا للتعريف بمجالات علوم الحاسب داخل المملكة</p>
+                </div>
+
+                <div class="vm-card">
+                    <i class="fas fa-bullseye"></i>
+                    <h3>رسالتنا</h3>
+                    <p>تقديم محتوى تقني مبسط يساعد المستخدم على اتخاذ القرار الصحيح لمساره التعليمي والمهني</p>
+                </div>
+            </div>
+
+            <div class="values-section">
+                <h2><i class="fas fa-gem"></i> قيمنا</h2>
+                <div class="values-grid">
+                    <div class="value-item">
+                        <i class="fas fa-check-circle"></i>
+                        <h4>الموثوقية</h4>
+                    </div>
+                    <div class="value-item">
+                        <i class="fas fa-lightbulb"></i>
+                        <h4>الوضوح</h4>
+                    </div>
+                    <div class="value-item">
+                        <i class="fas fa-heart"></i>
+                        <h4>الاهتمام بالمستخدم</h4>
+                    </div>
+                    <div class="value-item">
+                        <i class="fas fa-sync-alt"></i>
+                        <h4>التحديث المستمر</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p><i class="fas fa-heart"></i> بوابة علوم الحاسب © 2025 - جميع الحقوق محفوظة</p>
+    </footer>
+</body>
+</html>
